@@ -23,12 +23,20 @@ execute as @e[type=item,nbt={Item:{id:"minecraft:chain_command_block",components
 execute as @e[type=item,nbt={Item:{id:"minecraft:repeating_command_block",components:{"minecraft:custom_data":{backpacks:{real_backpack:1b,tier:1}}}}}] run function backpacks:bp/upgrade/to_3/item
 execute as @e[type=item,nbt={Item:{id:"minecraft:structure_block",components:{"minecraft:custom_data":{backpacks:{real_backpack:1b,tier:2}}}}}] run function backpacks:bp/upgrade/to_4/item
 
+# Upgrade crafted backpacks that the recipe advancement missed:
+execute as @a if items entity @s container.* chain_command_block[custom_data~{backpacks:{real_backpack:1b,tier:0}}] run function backpacks:bp/upgrade/to_2/main
+execute as @a if items entity @s container.* repeating_command_block[custom_data~{backpacks:{real_backpack:1b,tier:1}}] run function backpacks:bp/upgrade/to_3/main
+execute as @a if items entity @s container.* structure_block[custom_data~{backpacks:{real_backpack:1b,tier:2}}] run function backpacks:bp/upgrade/to_4/main
+
 # On join:
 scoreboard players add @a[scores={backpacks.join=1..}] backpacks.join 1
 execute as @a[scores={backpacks.join=5..}] at @s run function backpacks:bp/join/main
 
 # Check if menu has it's owner online:
 execute as @e[tag=backpacks.backpack_menu_ready] at @s run function backpacks:bp/control/check_if_online
+
+# Remove interactions left without a menu (they block right clicks):
+execute as @e[type=interaction,tag=backpacks.interaction_ready] at @s unless entity @e[tag=backpacks.backpack_menu_ready,distance=..1] run kill @s
 
 # Add a timer to prevent bugs: 
 execute as @a[tag=backpacks.give_back_timer] run function backpacks:bp/control/crouch_timer
