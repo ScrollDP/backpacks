@@ -11,6 +11,9 @@ execute store result score $temp_old backpacks.slots run data get entity @n[tag=
 # Add extra pages:
 execute if score $temp_current backpacks.slots > $temp_old backpacks.slots as @n[tag=backpacks.backpack_menu,tag=!backpacks.backpack_menu_ready] run function backpacks:bp/container/add/main
 
+# Add the second page if it is missing:
+execute as @n[tag=backpacks.backpack_menu,tag=!backpacks.backpack_menu_ready] if data entity @s Items[0].components."minecraft:custom_data".backpacks.contents{slots:40} unless data entity @s Items[0].components."minecraft:custom_data".backpacks.contents.pages[1] run function backpacks:bp/container/add/main
+
 # Move item to player:
 execute if entity @s[tag=backpacks.offhand] run item replace entity @s weapon.offhand from entity @n[tag=backpacks.backpack_menu,tag=!backpacks.backpack_menu_ready] container.0
 execute if entity @s[tag=backpacks.mainhand] run item replace entity @s weapon.mainhand from entity @n[tag=backpacks.backpack_menu,tag=!backpacks.backpack_menu_ready] container.0
